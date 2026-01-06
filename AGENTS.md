@@ -138,15 +138,14 @@ final readonly class Ok implements Result
 
 ## Testing Guidelines
 
-Tests live in `tests/` directory with `Tests\` namespace:
+Tests live in `tests/` directory with `Tests\` namespace. Each class has its own test file (`OkTest.php`, `ErrTest.php`):
 
 ```php
 <?php
 
-use StdLibrary\ResultType\Err;
 use StdLibrary\ResultType\Ok;
 
-it('returns true for Ok::isOk()', function (): void {
+it('is ok', function (): void {
     $result = new Ok('value');
 
     expect($result->isOk())->toBeTrue();
@@ -155,9 +154,8 @@ it('returns true for Ok::isOk()', function (): void {
 
 ### Test Naming
 
-- Use `it('does something specific', ...)` format
-- Be descriptive about the behavior being tested
-- Include class/method name when relevant: `'returns true for Ok::isOk()'`
+- Use `it('does something', ...)` format
+- Keep names minimal and readable: `'is ok'`, `'maps the value'`, `'unwraps or returns default'`
 
 ### Coverage Requirements
 
